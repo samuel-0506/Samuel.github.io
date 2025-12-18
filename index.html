@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lankalapalli Samuel Raju | Java Developer</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #3b82f6;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(248,250,252,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 20px;
+}
+
+section {
+  margin-bottom: 110px;
+  scroll-margin-top: 90px;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== HERO ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.1rem);
+}
+
+.hero span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.hero-buttons {
+  margin-top: 28px;
+}
+
+.hero-buttons a {
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-right: 14px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+/* ===== SOCIAL ICONS ===== */
+.social-links {
+  margin-top: 22px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ===== IMAGE ===== */
+.hero-image img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 22px;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 26px;
+  border-radius: 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* ===== SKILLS ===== */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* ===== CONTACT ===== */
+form {
+  max-width: 450px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding-bottom: 40px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-image img {
+    margin: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-container">
+    <strong>Samuel Raju</strong>
+    <div>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#internships">Internships</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<section class="hero reveal">
+  <div>
+    <h1>Hello, I’m <span>Lankalapalli Samuel Raju</span></h1>
+    <p>Java Developer with strong fundamentals in Java & SQL</p>
+
+    <div class="hero-buttons">
+      <a href="Samuel_Resume.pdf" download class="btn-primary">Download Resume</a>
+      <a href="#contact" class="btn-secondary">Contact Me</a>
+    </div>
+
+    <div class="social-links">
+      <a href="https://github.com/samuel-0506" target="_blank" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/samuel-raju-lankalapalli" target="_blank" aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="photo.jpg" alt="Samuel Raju">
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About Me</h2>
+  <p>
+    I am a B.Tech IT student (2026) from Sir C R Reddy College of Engineering
+    with strong fundamentals in Core Java and SQL, aiming for backend development roles.
+  </p>
+</section>
+
+<section id="education" class="reveal">
+  <h2>Education</h2>
+  <div class="card">
+    <h3>B.Tech in Information Technology</h3>
+    <p>Sir C R Reddy College of Engineering</p>
+    <p>Graduating 2026</p>
+  </div>
+</section>
+
+<section id="internships" class="reveal">
+  <h2>Internships</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Artificial Intelligence</h3>
+      <p>Hands-on exposure to AI concepts and applications.</p>
+    </div>
+    <div class="card">
+      <h3>Generative AI & Prompt Engineering</h3>
+      <p>Worked on prompt design and GenAI workflows.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="skills">
+    <span class="skill">Java</span>
+    <span class="skill">SQL</span>
+    <span class="skill">Python</span>
+    <span class="skill">HTML</span>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Projects</h2>
+  <div class="card">
+    <h3>Personal Portfolio Website</h3>
+    <p>Responsive portfolio built using HTML, CSS, and JavaScript.</p>
+  </div>
+</section>
+
+<section id="certifications" class="reveal">
+  <h2>Certifications</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Introduction to Python</h3>
+      <p>Harvard University – edX</p>
+    </div>
+    <div class="card">
+      <h3>HTML, CSS & JavaScript</h3>
+      <p>IBM – edX</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <form id="contactForm">
+    <input id="name" placeholder="Your Name" required>
+    <input id="email" type="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+</div>
+
+<footer>© 2025 Lankalapalli Samuel Raju</footer>
+
+<script>
+/* Scroll reveal */
+const reveals = document.querySelectorAll(".reveal");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("active");
+  });
+}, { threshold: 0.15 });
+
+reveals.forEach(el => observer.observe(el));
+
+/* Contact form mail */
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = name.value;
+  const email = email.value;
+  const message = message.value;
+
+  window.location.href =
+    `mailto:samuellankalapalli143@gmail.com?subject=Portfolio Contact from ${name}&body=Email: ${email}%0A%0A${message}`;
+});
+</script>
+
+</body>
+</html>
